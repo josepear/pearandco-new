@@ -18,6 +18,7 @@ Despues abre `http://localhost:8000`.
 - `assets/css/styles.css`: estilos.
 - `assets/js/main.js`: interacciones.
 - `docs/guia-estrategica.md`: guia para entender el enfoque.
+- `docs/copilot-context.md`: contexto de producto y decisiones para Copilot.
 
 ## Donde se guardan los leads
 
