@@ -1,26 +1,39 @@
 # Pear&co
 
-Primera base de una web corporativa orientada a captacion.
+Base de la nueva web corporativa de Pear&co.
 
-## Como arrancarla en local
+## Ruta oficial
+
+```text
+/Volumes/RAID/Repos/web/pearandco
+```
+
+## Rama de trabajo
+
+```text
+dev
+```
+
+## Cómo arrancarla en local
 
 ```bash
+cd "/Volumes/RAID/Repos/web/pearandco"
 php -S localhost:8000
 ```
 
-Despues abre `http://localhost:8000`.
+Después abre `http://localhost:8000`.
 
 ## Estructura
 
-- `index.php`: portada principal.
-- `contact.php`: procesa el formulario y guarda leads.
-- `includes/site-data.php`: contenidos faciles de editar.
-- `assets/css/styles.css`: estilos.
-- `assets/js/main.js`: interacciones.
-- `docs/guia-estrategica.md`: guia para entender el enfoque.
-- `docs/copilot-context.md`: contexto de producto y decisiones para Copilot.
+- `index.php`: portada principal
+- `contact.php`: procesa el formulario y guarda leads
+- `includes/site-data.php`: contenidos editables
+- `assets/css/styles.css`: estilos
+- `assets/js/main.js`: interacciones
+- `docs/guia-estrategica.md`: enfoque del proyecto
+- `docs/copilot-context.md`: contexto para IA
 
-## Donde se guardan los leads
+## Leads
 
 Los formularios se guardan en:
 
@@ -28,4 +41,4 @@ Los formularios se guardan en:
 storage/leads/
 ```
 
-Cada envio se registra en un archivo `.jsonl`.
+Cada envío se registra en un `.jsonl`.
