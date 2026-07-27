@@ -1,109 +1,43 @@
-# Guia estrategica para una web comercial de Pear&co
+# Direccion estrategica de la nueva web de Pear&co
 
-## 1. Que veo en la web actual
+## Objetivo
 
-La web actual de `pearandco.es` transmite que hacéis muchas cosas, pero para captar clientes cualificados necesita una jerarquía comercial más fuerte.
+La nueva web debe explicar Pear&co con claridad sin perder la personalidad de
+la marca. Tiene que hacer tres cosas:
 
-Los tres problemas principales son:
+- Dejar claro que trabajamos comunicacion, transformacion digital y creatividad.
+- Demostrar experiencia con clientes y trabajos reales.
+- Conseguir conversaciones mediante un contacto corto y sencillo.
 
-- Hay demasiados servicios compitiendo a la vez.
-- El mensaje principal no deja claro en pocos segundos qué resultado obtiene el cliente.
-- La llamada a la acción existe, pero no acompaña toda la navegación.
+## Direccion visual
 
-## 2. Como debe ser una web casi perfecta orientada al cliente
+- Base blanco roto, negro y rosa Pear&co.
+- Logotipo original y tipografia grande como protagonistas.
+- Composicion editorial, directa y con mucho ritmo.
+- Bordes rectos y pocas cajas para evitar una apariencia de plantilla.
+- Animaciones cortas que ayuden a leer, nunca decoracion sin sentido.
+- Imagenes reales de marca, proyectos y equipo antes que recursos genericos.
 
-Una web casi perfecta no intenta contarlo todo. Intenta que el cliente adecuado piense: "esto es para mi, me entienden y quiero hablar con ellos".
+## Estructura de la portada
 
-Los ingredientes clave son:
+1. Mensaje principal: "Creamos soluciones. Nada mas y nada menos."
+2. Tres areas: comunicacion, transformacion digital y creatividad.
+3. Clientes reales como prueba de confianza.
+4. Forma de trabajar en cuatro pasos.
+5. Extracto del manifiesto.
+6. Formulario de contacto corto.
 
-- Una promesa de valor en portada que se entienda muy rápido.
-- Un diseño limpio y reconocible, con personalidad propia.
-- Servicios agrupados por resultado, no por departamentos internos.
-- Pruebas de confianza: clientes, casos, contexto, metodo, experiencia.
-- Textos que reduzcan objeciones y expliquen el proceso.
-- Formularios cortos y visibles.
-- SEO tecnico base y buena velocidad.
-- Version movil impecable.
+## Contenido que falta reunir
 
-## 3. Enfoque recomendado para Pear&co
+- Tres proyectos que queramos enseñar como casos principales.
+- Para cada proyecto: problema, trabajo realizado, resultado e imagenes.
+- Fotografias actuales del equipo o del proceso de trabajo.
+- Testimonios reales, solo si aportan algo concreto.
 
-Pear&co tiene un posicionamiento potente si se ordena bien:
+## Reglas
 
-- Estrategia y comunicacion.
-- Web y experiencia digital.
-- Creatividad y contenido.
-- Automatizacion y mejora.
-
-La idea es que Pear&co se vea como una agencia que mezcla criterio, ejecucion y tecnologia. Esa mezcla es muy vendible si se cuenta con claridad.
-
-## 4. Textos que mejor convierten
-
-La combinacion suele ser esta:
-
-- Titular corto y fuerte.
-- Subtitulo que explique el beneficio.
-- Bloques de texto medianos, no murallas.
-- Listas de beneficios concretos.
-- Preguntas frecuentes para resolver dudas reales.
-
-Regla simple: cada bloque debe responder una pregunta del cliente.
-
-## 5. Imagenes que si te diferencian
-
-Si quieres parecer premium de verdad, necesitas imagenes con criterio. El orden recomendado es:
-
-1. Fotos reales del equipo trabajando.
-2. Retratos limpios de las personas clave.
-3. Detalles de reuniones, rodajes, pantallas, materiales y espacios.
-4. Mockups solo como apoyo, no como base.
-5. Banco de imagenes solo si encaja muchisimo con la marca.
-
-Evitaria fotos demasiado genericas de oficina o personas sonriendo a camara sin contexto.
-
-## 6. Ruta buena a seguir
-
-### Fase 1. Base estrategica
-
-- Elegir cliente ideal principal.
-- Redactar propuesta de valor.
-- Decidir 3 o 4 servicios agrupados.
-- Definir tono de marca.
-
-### Fase 2. Web minima muy buena
-
-- Portada comercial.
-- Servicios.
-- Proceso.
-- FAQ.
-- Contacto.
-
-### Fase 3. Prueba y confianza
-
-- Casos o proyectos destacados.
-- Logos de clientes.
-- Testimonios si son reales y buenos.
-- Fotos profesionales.
-
-### Fase 4. Captacion continua
-
-- SEO local.
-- Contenido.
-- Campañas.
-- Automatizacion de respuestas y seguimiento.
-
-## 7. Que he dejado construido en este proyecto
-
-- Una portada profesional en `PHP`, `HTML`, `CSS` y `JavaScript`.
-- Una estructura mucho mas clara para vender servicios.
-- Un formulario funcional que guarda leads.
-- Una base visual con personalidad para seguir creciendo.
-
-## 8. Siguiente paso inteligente
-
-Lo mejor ahora es trabajar juntos sobre estas tres piezas:
-
-1. Tu cliente ideal real.
-2. Casos o trabajos que mas te interesa vender.
-3. El tono exacto con el que quieres sonar.
-
-Con eso, la siguiente iteracion puede pasar de "muy buena base" a "web afinada para vender de verdad".
+- No inventar cifras, clientes, resultados ni testimonios.
+- Evitar listas interminables de servicios.
+- Cada bloque debe responder una pregunta real del cliente.
+- La version movil tiene la misma importancia que la de escritorio.
+- La web no se publica hasta revisar contenido, privacidad y formulario.

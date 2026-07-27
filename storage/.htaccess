@@ -1,0 +1,2 @@
+# Los formularios contienen datos personales y nunca deben abrirse desde la web.
+Require all denied

@@ -31,7 +31,6 @@ $privacy = $_POST['privacy'] ?? null;
 
 if (
     $name === '' ||
-    $company === '' ||
     $service === '' ||
     $message === '' ||
     $privacy !== '1' ||
@@ -49,7 +48,6 @@ if (!is_dir($storageDir)) {
 
 $lead = [
     'created_at' => date(DATE_ATOM),
-    'ip' => $_SERVER['REMOTE_ADDR'] ?? null,
     'name' => $name,
     'company' => $company,
     'email' => $email,
