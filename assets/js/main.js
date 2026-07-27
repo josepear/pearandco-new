@@ -77,13 +77,13 @@ if (integralSection) {
         const backgroundColor = backgroundStart.map((channel, index) => (
             Math.round(channel + ((backgroundEnd[index] - channel) * eased))
         ));
-        const titleStartX = window.innerWidth <= 760 ? 25 : 32;
         const mobile = window.innerWidth <= 760;
 
         integralSection.style.setProperty('--integral-bg', `rgb(${backgroundColor.join(', ')})`);
-        integralSection.style.setProperty('--integral-title-x', `${(1 - eased) * titleStartX}vw`);
+        integralSection.style.setProperty('--integral-track-x', mobile ? '0vw' : `${(-eased * 100).toFixed(3)}vw`);
+        integralSection.style.setProperty('--integral-title-x', mobile ? `${(1 - eased) * 25}vw` : '0vw');
         integralSection.style.setProperty('--integral-title-y', `${mobile ? (1 - eased) * 33 : 0}vh`);
-        integralSection.style.setProperty('--integral-copy-x', `${mobile ? 0 : (1 - eased) * 55}vw`);
+        integralSection.style.setProperty('--integral-copy-x', mobile ? '0vw' : '0vw');
         integralSection.style.setProperty('--integral-copy-y', `${mobile ? (1 - eased) * 55 : 0}vh`);
         integralSection.style.setProperty('--integral-copy-opacity', eased.toFixed(3));
         objectScene?.style.setProperty('--claim-visible-height', `${claimVisibleHeight}px`);

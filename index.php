@@ -103,22 +103,39 @@ $error = $_GET['error'] ?? null;
         <section class="rd-integral" id="integral">
             <div class="rd-integral-stage" aria-hidden="true"></div>
 
-            <div class="rd-integral-layout">
-                <h2 class="rd-integral-title" aria-label="Una cosa lleva a la otra">
-                    <span>Una</span>
-                    <span>Cosa</span>
-                    <span>Lleva</span>
-                    <span>A la</span>
-                    <span>Otra.</span>
-                </h2>
+            <div class="rd-integral-track">
+                <article class="rd-integral-panel rd-integral-panel--intro">
+                    <h2 class="rd-integral-title" aria-label="Una cosa lleva a la otra">
+                        <span>Una</span>
+                        <span>Cosa</span>
+                        <span>Lleva</span>
+                        <span>A la</span>
+                        <span>Otra.</span>
+                    </h2>
 
-                <div class="rd-integral-info">
-                    <div class="rd-kicker">Soluciones integrales</div>
-                    <div class="rd-integral-copy">
-                        <p>Una campaña puede necesitar estrategia, identidad, prensa, diseño, una web o un evento.</p>
-                        <p>Reunimos las disciplinas necesarias y las gestionamos como un único proyecto, para que el cliente no tenga que coordinar cada parte por separado.</p>
+                    <div class="rd-integral-info">
+                        <div class="rd-kicker">Soluciones integrales</div>
+                        <div class="rd-integral-copy">
+                            <p>Una campaña puede necesitar estrategia, identidad, prensa, diseño, una web o un evento.</p>
+                            <p>Reunimos las disciplinas necesarias y las gestionamos como un único proyecto, para que el cliente no tenga que coordinar cada parte por separado.</p>
+                        </div>
                     </div>
-                </div>
+                </article>
+
+                <article class="rd-integral-panel rd-integral-panel--bridge">
+                    <div class="rd-integral-bridge-copy">
+                        <div class="rd-kicker">Soluciones integrales</div>
+                        <h3>Las combinamos según lo que el encargo necesita. Ni más. Ni menos.</h3>
+                        <p>Si sigues con el scroll, pasas directamente a la sección 3.</p>
+                    </div>
+
+                    <figure class="rd-integral-bridge-visual" aria-hidden="true">
+                        <img
+                            src="assets/img/hero-objects/megafono-cuatro-piernas.png"
+                            alt=""
+                        >
+                    </figure>
+                </article>
             </div>
         </section>
 
