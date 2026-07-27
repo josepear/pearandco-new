@@ -66,8 +66,12 @@ if (integralSection) {
         const sectionTop = integralSection.getBoundingClientRect().top;
         const travel = Math.max(integralSection.offsetHeight - visibleHeight, 1);
         const progress = Math.min(Math.max((headerHeight - sectionTop) / travel, 0), 1);
-        const motionProgress = Math.min(progress / 0.72, 1);
-        const eased = motionProgress * motionProgress * (3 - (2 * motionProgress));
+        // Primero se construye y se deja leer la composición inicial.
+        const revealProgress = Math.min(progress / 0.34, 1);
+        const revealEased = revealProgress * revealProgress * (3 - (2 * revealProgress));
+        // El viaje lateral empieza después de esa pausa y termina antes de los conmutadores.
+        const horizontalProgress = Math.min(Math.max((progress - 0.48) / 0.42, 0), 1);
+        const horizontalEased = horizontalProgress * horizontalProgress * (3 - (2 * horizontalProgress));
         const claimVisibleHeight = Math.min(
             Math.max(sectionTop - headerHeight, 0),
             visibleHeight,
@@ -75,17 +79,17 @@ if (integralSection) {
         const backgroundStart = [17, 17, 17];
         const backgroundEnd = [237, 31, 95];
         const backgroundColor = backgroundStart.map((channel, index) => (
-            Math.round(channel + ((backgroundEnd[index] - channel) * eased))
+            Math.round(channel + ((backgroundEnd[index] - channel) * revealEased))
         ));
         const mobile = window.innerWidth <= 760;
 
         integralSection.style.setProperty('--integral-bg', `rgb(${backgroundColor.join(', ')})`);
-        integralSection.style.setProperty('--integral-track-x', mobile ? '0vw' : `${(-eased * 100).toFixed(3)}vw`);
-        integralSection.style.setProperty('--integral-title-x', mobile ? `${(1 - eased) * 25}vw` : '0vw');
-        integralSection.style.setProperty('--integral-title-y', `${mobile ? (1 - eased) * 33 : 0}vh`);
+        integralSection.style.setProperty('--integral-track-x', mobile ? '0vw' : `${(-horizontalEased * 100).toFixed(3)}vw`);
+        integralSection.style.setProperty('--integral-title-x', mobile ? `${(1 - revealEased) * 25}vw` : '0vw');
+        integralSection.style.setProperty('--integral-title-y', `${mobile ? (1 - revealEased) * 33 : 0}vh`);
         integralSection.style.setProperty('--integral-copy-x', mobile ? '0vw' : '0vw');
-        integralSection.style.setProperty('--integral-copy-y', `${mobile ? (1 - eased) * 55 : 0}vh`);
-        integralSection.style.setProperty('--integral-copy-opacity', eased.toFixed(3));
+        integralSection.style.setProperty('--integral-copy-y', `${mobile ? (1 - revealEased) * 55 : 0}vh`);
+        integralSection.style.setProperty('--integral-copy-opacity', revealEased.toFixed(3));
         objectScene?.style.setProperty('--claim-visible-height', `${claimVisibleHeight}px`);
         objectStage?.classList.toggle(
             'is-finished',

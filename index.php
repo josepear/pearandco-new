@@ -123,18 +123,17 @@ $error = $_GET['error'] ?? null;
                 </article>
 
                 <article class="rd-integral-panel rd-integral-panel--bridge">
-                    <div class="rd-integral-bridge-copy">
-                        <div class="rd-kicker">Soluciones integrales</div>
-                        <h3>Las combinamos según lo que el encargo necesita. Ni más. Ni menos.</h3>
-                        <p>Si sigues con el scroll, pasas directamente a la sección 3.</p>
-                    </div>
-
                     <figure class="rd-integral-bridge-visual" aria-hidden="true">
                         <img
                             src="assets/img/hero-objects/megafono-cuatro-piernas.png"
                             alt=""
                         >
                     </figure>
+
+                    <div class="rd-integral-bridge-copy">
+                        <div class="rd-kicker">Soluciones integrales</div>
+                        <h3>Las combinamos según lo que el encargo necesita. Ni más. Ni menos.</h3>
+                    </div>
                 </article>
             </div>
         </section>
