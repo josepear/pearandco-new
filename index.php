@@ -10,8 +10,8 @@ if (empty($_SESSION['form_token'])) {
     $_SESSION['form_token'] = bin2hex(random_bytes(32));
 }
 
-$pageTitle = 'Pear&co | Comunicación, transformación digital y creatividad';
-$pageDescription = 'Creamos soluciones de comunicación, transformación digital y creatividad para marcas que necesitan avanzar.';
+$pageTitle = 'Pear&co | Soluciones integrales de comunicación y creatividad';
+$pageDescription = 'Comunicación, estrategia, producción y creatividad para proyectos que necesitan una solución completa.';
 $status = $_GET['status'] ?? null;
 $error = $_GET['error'] ?? null;
 ?>
@@ -29,116 +29,186 @@ $error = $_GET['error'] ?? null;
     <meta property="og:image" content="assets/img/brand/hero-peras.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@150,900&family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/redesign.css">
     <script defer src="assets/js/main.js"></script>
 </head>
-<body>
+<body class="home-page">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
     <header class="site-header">
-        <a class="brand" href="#inicio" aria-label="Pear&co, volver al inicio">
-            <img src="assets/img/brand/pearandco.svg" alt="Pear&co">
-        </a>
-
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
             <span>Menú</span>
             <i></i>
         </button>
 
         <nav id="site-nav" class="site-nav" aria-label="Navegación principal">
-            <?php foreach ($site['navigation'] as $item): ?>
-                <a href="<?= htmlspecialchars($item['href'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8') ?></a>
-            <?php endforeach; ?>
+            <div class="site-nav-group site-nav-group--left">
+                <?php foreach (array_slice($site['navigation'], 0, 2) as $item): ?>
+                    <a href="<?= htmlspecialchars($item['href'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8') ?></a>
+                <?php endforeach; ?>
+            </div>
+            <span class="site-nav-logo-space" aria-hidden="true"></span>
+            <div class="site-nav-group site-nav-group--right">
+                <?php foreach (array_slice($site['navigation'], 2, 3) as $item): ?>
+                    <a href="<?= htmlspecialchars($item['href'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8') ?></a>
+                <?php endforeach; ?>
+            </div>
         </nav>
     </header>
 
+    <a class="rd-object-mark" href="#inicio" aria-label="Pear&co, volver al inicio">
+        <img src="assets/img/brand/pearandco.svg" alt="Pear&co">
+    </a>
+
+    <div class="rd-object-stage" aria-hidden="true">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/a-2.png" alt="" style="animation-delay: 0s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-pelo.png" alt="" style="animation-delay: 1s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-ojos.png" alt="" style="animation-delay: 2s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-bloques.png" alt="" style="animation-delay: 3s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-platano.png?v=2" alt="" style="animation-delay: 4s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-gominolas.png" alt="" style="animation-delay: 5s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-ceramica.png" alt="" style="animation-delay: 6s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-perlas.png" alt="" style="animation-delay: 7s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-periodico.png" alt="" style="animation-delay: 8s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-terciopelo.png" alt="" style="animation-delay: 9s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-hielo.png" alt="" style="animation-delay: 10s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-lapices.png" alt="" style="animation-delay: 11s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-petalos.png" alt="" style="animation-delay: 12s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-damero.png" alt="" style="animation-delay: 13s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-palomitas.png" alt="" style="animation-delay: 14s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-botones.png" alt="" style="animation-delay: 15s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-punky.png?v=2" alt="" style="animation-delay: 16s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-coral.png" alt="" style="animation-delay: 17s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-plastilina.png" alt="" style="animation-delay: 18s">
+        <img class="rd-object rd-object--pera-coleccion" src="assets/img/hero-objects/pera-cables.png" alt="" style="animation-delay: 19s">
+    </div>
+
     <main id="contenido">
-        <section class="hero" id="inicio">
-            <div class="hero-intro" data-reveal>
-                <p class="eyebrow">Comunicación · Transformación digital · Creatividad</p>
-                <h1>Creamos<br><span>soluciones.</span></h1>
-                <div class="hero-bottom">
-                    <p class="hero-claim">Nada más<br>y nada menos.</p>
-                    <div class="hero-copy">
-                        <p>Somos Pear&co. Ponemos estrategia, creatividad y tecnología a trabajar en la misma dirección para que las marcas comuniquen mejor y avancen de verdad.</p>
-                        <div class="hero-actions">
-                            <a class="button button-dark" href="#contacto">Cuéntanos qué necesitas</a>
-                            <a class="text-link" href="#servicios">Ver qué hacemos <span>↓</span></a>
-                        </div>
+        <section class="rd-object-hero" id="inicio">
+            <div class="rd-object-scene">
+                <div class="rd-object-claim" aria-hidden="true">
+                    <h1 aria-label="Creamos soluciones">
+                        <span class="rd-object-claim-line rd-object-claim-line--top">Creamos</span>
+                        <span class="rd-object-claim-line rd-object-claim-line--bottom">Soluciones.</span>
+                    </h1>
+                    <p>Ni más ni menos.</p>
+                </div>
+
+                <a class="rd-arrow-link" href="#integral" aria-label="Seguir leyendo">↓</a>
+            </div>
+        </section>
+
+        <section class="rd-integral" id="integral">
+            <div class="rd-integral-stage" aria-hidden="true"></div>
+
+            <div class="rd-integral-layout">
+                <h2 class="rd-integral-title" aria-label="Una cosa lleva a la otra">
+                    <span>Una</span>
+                    <span>Cosa</span>
+                    <span>Lleva</span>
+                    <span>A la</span>
+                    <span>Otra.</span>
+                </h2>
+
+                <div class="rd-integral-info">
+                    <div class="rd-kicker">Soluciones integrales</div>
+                    <div class="rd-integral-copy">
+                        <p>Una campaña puede necesitar estrategia, identidad, prensa, diseño, una web o un evento.</p>
+                        <p>Reunimos las disciplinas necesarias y las gestionamos como un único proyecto, para que el cliente no tenga que coordinar cada parte por separado.</p>
                     </div>
                 </div>
             </div>
-
-            <figure class="pear-strip" data-reveal>
-                <img src="assets/img/brand/hero-peras.jpg" alt="Composición de peras con una pera rosa en el centro">
-            </figure>
         </section>
 
-        <div class="marquee" aria-label="Áreas de trabajo">
-            <div class="marquee-track">
-                <span>Comunicación</span><i>+</i><span>Contenido</span><i>+</i><span>Web y digital</span><i>+</i><span>Eventos</span><i>+</i><span>Audiovisual</span><i>+</i><span>Prensa</span><i>+</i>
-                <span aria-hidden="true">Comunicación</span><i aria-hidden="true">+</i><span aria-hidden="true">Contenido</span><i aria-hidden="true">+</i><span aria-hidden="true">Web y digital</span><i aria-hidden="true">+</i><span aria-hidden="true">Eventos</span><i aria-hidden="true">+</i><span aria-hidden="true">Audiovisual</span><i aria-hidden="true">+</i><span aria-hidden="true">Prensa</span><i aria-hidden="true">+</i>
-            </div>
-        </div>
+        <section class="rd-areas" id="servicios" aria-label="Áreas de trabajo">
+            <?php foreach ($site['services'] as $index => $service): ?>
+                <?php
+                $isActive = $index === 0;
+                $toggleId = 'area-toggle-' . $service['slug'];
+                $panelId = 'area-panel-' . $service['slug'];
+                ?>
+                <article class="rd-area-item<?= $isActive ? ' is-active' : '' ?>" data-area-item>
+                    <button
+                        class="rd-area-toggle"
+                        id="<?= htmlspecialchars($toggleId, ENT_QUOTES, 'UTF-8') ?>"
+                        type="button"
+                        aria-expanded="<?= $isActive ? 'true' : 'false' ?>"
+                        aria-controls="<?= htmlspecialchars($panelId, ENT_QUOTES, 'UTF-8') ?>"
+                        data-area-toggle
+                    >
+                        <span class="rd-area-number"><?= htmlspecialchars($service['number'], ENT_QUOTES, 'UTF-8') ?></span>
+                        <span class="rd-area-title"><?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8') ?></span>
+                        <span class="rd-area-tagline"><?= htmlspecialchars($service['tagline'], ENT_QUOTES, 'UTF-8') ?></span>
+                        <i aria-hidden="true">+</i>
+                    </button>
 
-        <section class="section services" id="servicios">
-            <div class="section-label" data-reveal>
-                <p>Qué hacemos</p>
-                <span>Todo empieza entendiendo qué necesitas conseguir.</span>
-            </div>
-
-            <div class="services-list">
-                <?php foreach ($site['services'] as $service): ?>
-                    <article class="service" data-reveal>
-                        <span class="service-number"><?= htmlspecialchars($service['number'], ENT_QUOTES, 'UTF-8') ?></span>
-                        <div class="service-main">
-                            <h2><?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8') ?></h2>
+                    <div
+                        class="rd-area-panel"
+                        id="<?= htmlspecialchars($panelId, ENT_QUOTES, 'UTF-8') ?>"
+                        role="region"
+                        aria-labelledby="<?= htmlspecialchars($toggleId, ENT_QUOTES, 'UTF-8') ?>"
+                        <?= $isActive ? '' : 'hidden' ?>
+                        data-area-panel
+                    >
+                        <div class="rd-area-panel-copy">
                             <p><?= htmlspecialchars($service['description'], ENT_QUOTES, 'UTF-8') ?></p>
+                            <ul>
+                                <?php foreach ($service['items'] as $item): ?>
+                                    <li><?= htmlspecialchars($item, ENT_QUOTES, 'UTF-8') ?></li>
+                                <?php endforeach; ?>
+                            </ul>
                         </div>
-                        <ul>
-                            <?php foreach ($service['items'] as $item): ?>
-                                <li><?= htmlspecialchars($item, ENT_QUOTES, 'UTF-8') ?></li>
-                            <?php endforeach; ?>
-                        </ul>
-                        <a class="service-trigger" href="#contacto" data-service="<?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8') ?>" aria-label="Consultar sobre <?= htmlspecialchars($service['title'], ENT_QUOTES, 'UTF-8') ?>">↗</a>
+
+                        <figure class="rd-area-media">
+                            <img
+                                src="<?= htmlspecialchars($service['visual'], ENT_QUOTES, 'UTF-8') ?>"
+                                alt="<?= htmlspecialchars($service['visual_alt'], ENT_QUOTES, 'UTF-8') ?>"
+                            >
+                            <figcaption>
+                                <span>Pieza visual provisional</span>
+                                <small>Preparado para imagen o vídeo de proyecto</small>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </section>
+
+        <section class="rd-projects" id="proyectos">
+            <header class="rd-section-head" data-reveal>
+                <p>Proyectos</p>
+                <h2>Lo que hacemos se entiende mejor cuando se ve funcionando.</h2>
+                <span>Casos provisionales. Los sustituiremos por proyectos reales.</span>
+            </header>
+
+            <div class="rd-project-grid">
+                <?php foreach ($site['projects'] as $project): ?>
+                    <article class="rd-project rd-project--<?= htmlspecialchars($project['visual'], ENT_QUOTES, 'UTF-8') ?>" data-reveal>
+                        <div class="rd-project-visual" aria-hidden="true">
+                            <span><?= htmlspecialchars($project['number'], ENT_QUOTES, 'UTF-8') ?></span>
+                        </div>
+                        <div class="rd-project-copy">
+                            <p><?= htmlspecialchars($project['area'], ENT_QUOTES, 'UTF-8') ?></p>
+                            <h3><?= htmlspecialchars($project['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+                            <span>Proyecto provisional</span>
+                        </div>
                     </article>
                 <?php endforeach; ?>
             </div>
         </section>
 
-        <section class="section clients" id="clientes">
-            <div class="clients-heading" data-reveal>
-                <p class="eyebrow">Nos han confiado cosas importantes</p>
-                <h2>Marcas grandes.<br>Retos de todos los tamaños.</h2>
-                <p>No importa cuánto ocupe el proyecto. Importa cuánto puede mover.</p>
-            </div>
+        <section class="rd-process" id="proceso">
+            <header class="rd-process-head" data-reveal>
+                <p class="rd-kicker">Cómo trabajamos</p>
+                <h2>Un proceso claro,<br>no una fórmula cerrada.</h2>
+                <p>Cada proyecto exige un recorrido diferente. Adaptamos las fases cuando es necesario, pero siempre trabajamos con planificación, responsabilidades y validaciones claras.</p>
+            </header>
 
-            <div class="client-grid" data-reveal>
-                <?php foreach ($site['clients'] as $client): ?>
-                    <figure class="client-logo">
-                        <img src="<?= htmlspecialchars($client['image'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($client['name'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy">
-                    </figure>
-                <?php endforeach; ?>
-            </div>
-        </section>
-
-        <section class="statement" aria-label="Forma de trabajar">
-            <p data-reveal>Sin humo.</p>
-            <p data-reveal>Sin palabras huecas.</p>
-            <p class="accent" data-reveal>Con criterio y con ganas.</p>
-        </section>
-
-        <section class="section process" id="proceso">
-            <div class="process-intro" data-reveal>
-                <p class="eyebrow">Cómo trabajamos</p>
-                <h2>Las buenas ideas necesitan un buen proceso.</h2>
-                <p>Nos gusta que sepas qué estamos haciendo, por qué y qué viene después. La comunicación también forma parte del trabajo.</p>
-            </div>
-
-            <div class="process-list">
+            <div class="rd-process-list">
                 <?php foreach ($site['process'] as $step): ?>
-                    <article class="process-step" data-reveal>
+                    <article data-reveal>
                         <span><?= htmlspecialchars($step['number'], ENT_QUOTES, 'UTF-8') ?></span>
                         <h3><?= htmlspecialchars($step['title'], ENT_QUOTES, 'UTF-8') ?></h3>
                         <p><?= htmlspecialchars($step['description'], ENT_QUOTES, 'UTF-8') ?></p>
@@ -147,24 +217,41 @@ $error = $_GET['error'] ?? null;
             </div>
         </section>
 
-        <section class="manifesto">
-            <div class="manifesto-title" data-reveal>
-                <p class="eyebrow">Pequeño manifiesto</p>
-                <h2>La forma también importa.</h2>
+        <section class="rd-manifesto" id="manifiesto">
+            <div class="rd-axe" aria-hidden="true">
+                <span></span>
             </div>
-            <ol>
-                <?php foreach ($site['manifesto'] as $index => $line): ?>
-                    <li data-reveal><span>0<?= $index + 1 ?></span><?= htmlspecialchars($line, ENT_QUOTES, 'UTF-8') ?></li>
-                <?php endforeach; ?>
-            </ol>
-            <a class="button button-light" href="https://pearandco.es/manifiesto/" target="_blank" rel="noreferrer">Leer el manifiesto completo</a>
+            <div class="rd-manifesto-copy">
+                <p class="rd-kicker" data-reveal>Manifiesto</p>
+                <h2 data-reveal>Primero,<br>afilamos<br>el hacha.</h2>
+                <ol>
+                    <?php foreach ($site['manifesto'] as $index => $line): ?>
+                        <li data-reveal><span>0<?= $index + 1 ?></span><?= htmlspecialchars($line, ENT_QUOTES, 'UTF-8') ?></li>
+                    <?php endforeach; ?>
+                </ol>
+                <a class="button button-light" href="#contacto">Leer el manifiesto completo</a>
+            </div>
         </section>
 
-        <section class="contact" id="contacto">
+        <section class="rd-clients" id="clientes">
+            <div class="rd-clients-heading" data-reveal>
+                <h2>Han confiado<br>en nosotros.</h2>
+            </div>
+
+            <div class="client-grid" data-client-grid data-reveal>
+                <?php foreach ($site['clients'] as $client): ?>
+                    <figure class="client-logo" data-client-tile>
+                        <img src="<?= htmlspecialchars($client['image'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($client['name'], ENT_QUOTES, 'UTF-8') ?>" loading="lazy">
+                    </figure>
+                <?php endforeach; ?>
+            </div>
+        </section>
+
+        <section class="contact rd-contact" id="contacto">
             <div class="contact-copy" data-reveal>
                 <p class="eyebrow">Hablemos</p>
-                <h2>¿Tienes algo entre manos?</h2>
-                <p>Cuéntanos lo justo para empezar. Nosotros hacemos las preguntas después.</p>
+                <h2>Todo proyecto empieza por una conversación.</h2>
+                <p>Cuéntanos qué necesitas, en qué punto estás y dónde quieres llegar. Te ayudaremos a ordenar el resto.</p>
 
                 <div class="contact-direct">
                     <a href="mailto:<?= htmlspecialchars($site['brand']['email'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($site['brand']['email'], ENT_QUOTES, 'UTF-8') ?></a>
@@ -222,16 +309,47 @@ $error = $_GET['error'] ?? null;
     </main>
 
     <footer class="site-footer">
-        <img src="assets/img/brand/pearandco.svg" alt="Pear&co">
-        <div class="footer-contact">
-            <a href="mailto:<?= htmlspecialchars($site['brand']['email'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($site['brand']['email'], ENT_QUOTES, 'UTF-8') ?></a>
-            <a href="tel:+34624290729"><?= htmlspecialchars($site['brand']['phone'], ENT_QUOTES, 'UTF-8') ?></a>
+        <div class="footer-cta">
+            <p class="eyebrow">Nada más y nada menos</p>
+            <h2>Creamos soluciones.</h2>
+            <a class="footer-cta-link" href="#contacto">
+                <span>Cuéntanos tu proyecto</span>
+                <i aria-hidden="true">↗</i>
+            </a>
         </div>
-        <div class="footer-social">
-            <a href="<?= htmlspecialchars($site['brand']['instagram'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noreferrer">Instagram ↗</a>
-            <a href="<?= htmlspecialchars($site['brand']['linkedin'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+
+        <div class="footer-details">
+            <a class="footer-brand" href="#inicio" aria-label="Pear&co, volver al inicio">
+                <img src="assets/img/brand/pearandco.svg" alt="Pear&co">
+            </a>
+
+            <div class="footer-column">
+                <p>Contacto</p>
+                <a href="mailto:<?= htmlspecialchars($site['brand']['email'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($site['brand']['email'], ENT_QUOTES, 'UTF-8') ?></a>
+                <a href="tel:+34624290729"><?= htmlspecialchars($site['brand']['phone'], ENT_QUOTES, 'UTF-8') ?></a>
+                <a href="<?= htmlspecialchars($site['brand']['whatsapp'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noreferrer">WhatsApp ↗</a>
+            </div>
+
+            <div class="footer-column">
+                <p>Desde aquí</p>
+                <span><?= htmlspecialchars($site['brand']['location'], ENT_QUOTES, 'UTF-8') ?></span>
+            </div>
+
+            <div class="footer-column">
+                <p>Síguenos</p>
+                <a href="<?= htmlspecialchars($site['brand']['instagram'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noreferrer">Instagram ↗</a>
+                <a href="<?= htmlspecialchars($site['brand']['linkedin'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            </div>
         </div>
-        <p>© <?= date('Y') ?> Pear&co.</p>
+
+        <div class="footer-bottom">
+            <p>© <?= date('Y') ?> Pear&co.</p>
+            <div>
+                <a href="https://pearandco.es/politica-de-privacidad/" target="_blank" rel="noreferrer">Privacidad</a>
+                <a href="https://pearandco.es/politica-de-cookies/" target="_blank" rel="noreferrer">Cookies</a>
+            </div>
+            <a href="#inicio">Volver arriba ↑</a>
+        </div>
     </footer>
 </body>
 </html>
