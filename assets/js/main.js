@@ -11,6 +11,7 @@ const objectScene = document.querySelector('.rd-object-scene');
 const objectMark = document.querySelector('.rd-object-mark');
 const objectClaim = document.querySelector('.rd-object-claim');
 const objectStage = document.querySelector('.rd-object-stage');
+const footerPearImage = document.querySelector('[data-footer-pear]');
 const integralSection = document.querySelector('.rd-integral');
 const areaToggles = document.querySelectorAll('[data-area-toggle]');
 
@@ -24,6 +25,11 @@ if (objectStage) {
         objectFrames[objectIndex].classList.remove('is-active');
         objectIndex = nextIndex;
         objectFrames[objectIndex].classList.add('is-active');
+
+        if (footerPearImage) {
+            footerPearImage.src = objectFrames[objectIndex].currentSrc
+                || objectFrames[objectIndex].src;
+        }
     };
 
     const startObjectRotation = () => {
@@ -81,15 +87,23 @@ if (integralSection) {
         const backgroundColor = backgroundStart.map((channel, index) => (
             Math.round(channel + ((backgroundEnd[index] - channel) * revealEased))
         ));
+        const titleStartX = window.innerWidth <= 760 ? 25 : 32;
         const mobile = window.innerWidth <= 760;
+        // La pera se queda centrada mientras se construye la primera composición.
+        // Durante el viaje horizontal también permanece fija; solo cambia su opacidad.
+        const pearOpacity = mobile
+            ? 1
+            : 1 - horizontalEased;
 
         integralSection.style.setProperty('--integral-bg', `rgb(${backgroundColor.join(', ')})`);
         integralSection.style.setProperty('--integral-track-x', mobile ? '0vw' : `${(-horizontalEased * 100).toFixed(3)}vw`);
-        integralSection.style.setProperty('--integral-title-x', mobile ? `${(1 - revealEased) * 25}vw` : '0vw');
+        integralSection.style.setProperty('--integral-title-x', `${(1 - revealEased) * titleStartX}vw`);
         integralSection.style.setProperty('--integral-title-y', `${mobile ? (1 - revealEased) * 33 : 0}vh`);
-        integralSection.style.setProperty('--integral-copy-x', mobile ? '0vw' : '0vw');
+        integralSection.style.setProperty('--integral-copy-x', `${mobile ? 0 : (1 - revealEased) * 55}vw`);
         integralSection.style.setProperty('--integral-copy-y', `${mobile ? (1 - revealEased) * 55 : 0}vh`);
         integralSection.style.setProperty('--integral-copy-opacity', revealEased.toFixed(3));
+        objectStage?.style.setProperty('opacity', pearOpacity.toFixed(3));
+        objectStage?.style.setProperty('transform', 'translateX(0)');
         objectScene?.style.setProperty('--claim-visible-height', `${claimVisibleHeight}px`);
         objectStage?.classList.toggle(
             'is-finished',
@@ -134,12 +148,14 @@ if (areaToggles.length) {
 
         const animation = panel.animate(
             [
-                { height: `${startHeight}px`, opacity: open ? 0 : 1 },
-                { height: `${endHeight}px`, opacity: open ? 1 : 0 },
+                { height: `${startHeight}px` },
+                { height: `${endHeight}px` },
             ],
             {
-                duration: 480,
-                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                duration: open ? 680 : 540,
+                easing: open
+                    ? 'cubic-bezier(0.22, 1, 0.36, 1)'
+                    : 'cubic-bezier(0.4, 0, 1, 1)',
             },
         );
 
@@ -158,14 +174,13 @@ if (areaToggles.length) {
                 }
 
                 panel.style.removeProperty('height');
-                panel.style.removeProperty('opacity');
                 panel.style.removeProperty('overflow');
                 panel.style.removeProperty('min-height');
                 areaPanelAnimations.delete(panel);
             });
     };
 
-    const placeAreaBelowHeader = (toggle) => {
+    const placeAreaBelowHeader = (toggle, behavior = 'smooth') => {
         const item = toggle.closest('[data-area-item]');
         const header = document.querySelector('.site-header');
 
@@ -178,13 +193,64 @@ if (areaToggles.length) {
 
         window.scrollTo({
             top: Math.max(0, target),
-            behavior: reducedAreaMotion ? 'auto' : 'smooth',
+            behavior: reducedAreaMotion ? 'instant' : behavior,
         });
     };
 
-    const activateArea = async (activeToggle) => {
+    const placeCollapsedAreasBelowHeader = () => {
+        const areas = document.querySelector('.rd-areas');
+        const header = document.querySelector('.site-header');
+
+        if (!areas) {
+            return;
+        }
+
+        const headerHeight = header?.offsetHeight ?? 0;
+        const target = window.scrollY + areas.getBoundingClientRect().top - headerHeight;
+
+        window.scrollTo({
+            top: Math.max(0, target),
+            behavior: 'instant',
+        });
+    };
+
+    const keepToggleInPlace = (toggle) => {
+        const initialTop = toggle.getBoundingClientRect().top;
+        let frame = null;
+        let running = true;
+
+        const updatePosition = () => {
+            const movement = toggle.getBoundingClientRect().top - initialTop;
+
+            if (Math.abs(movement) > 0.5) {
+                window.scrollBy({
+                    top: movement,
+                    behavior: 'instant',
+                });
+            }
+
+            if (running) {
+                frame = window.requestAnimationFrame(updatePosition);
+            }
+        };
+
+        frame = window.requestAnimationFrame(updatePosition);
+
+        return () => {
+            running = false;
+
+            if (frame) {
+                window.cancelAnimationFrame(frame);
+            }
+        };
+    };
+
+    const activateArea = async (activeToggle, sourceToggle) => {
         const currentToken = ++areaAnimationToken;
         const animations = [];
+        const stopKeepingPosition = sourceToggle
+            ? keepToggleInPlace(sourceToggle)
+            : () => {};
 
         areaToggles.forEach((toggle) => {
             const item = toggle.closest('[data-area-item]');
@@ -202,16 +268,21 @@ if (areaToggles.length) {
         });
 
         await Promise.all(animations);
+        stopKeepingPosition();
 
-        if (activeToggle && currentToken === areaAnimationToken) {
-            placeAreaBelowHeader(activeToggle);
+        if (currentToken === areaAnimationToken) {
+            if (activeToggle) {
+                placeAreaBelowHeader(activeToggle);
+            } else {
+                placeCollapsedAreasBelowHeader();
+            }
         }
     };
 
     areaToggles.forEach((toggle) => {
         toggle.addEventListener('click', () => {
             const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-            activateArea(isOpen ? null : toggle);
+            activateArea(isOpen ? null : toggle, toggle);
         });
     });
 }
@@ -290,7 +361,8 @@ if ('IntersectionObserver' in window) {
             }
         });
     }, {
-        threshold: 0.16,
+        threshold: 0.1,
+        rootMargin: '0px 0px -8% 0px',
     });
 
     revealNodes.forEach((node) => observer.observe(node));

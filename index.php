@@ -141,7 +141,7 @@ $error = $_GET['error'] ?? null;
         <section class="rd-areas" id="servicios" aria-label="Áreas de trabajo">
             <?php foreach ($site['services'] as $index => $service): ?>
                 <?php
-                $isActive = $index === 0;
+                $isActive = false;
                 $toggleId = 'area-toggle-' . $service['slug'];
                 $panelId = 'area-panel-' . $service['slug'];
                 ?>
@@ -335,9 +335,15 @@ $error = $_GET['error'] ?? null;
         </div>
 
         <div class="footer-details">
-            <a class="footer-brand" href="#inicio" aria-label="Pear&co, volver al inicio">
-                <img src="assets/img/brand/pearandco.svg" alt="Pear&co">
-            </a>
+            <div class="footer-brand-block">
+                <div class="footer-pear-animation" aria-hidden="true">
+                    <img src="assets/img/hero-objects/a-2.png" alt="" data-footer-pear>
+                </div>
+
+                <a class="footer-brand" href="#inicio" aria-label="Pear&co, volver al inicio">
+                    <img src="assets/img/brand/pearandco.svg" alt="Pear&co">
+                </a>
+            </div>
 
             <div class="footer-column">
                 <p>Contacto</p>

@@ -97,6 +97,7 @@ body.home-page {
     left: 0;
     z-index: 72;
     pointer-events: none;
+    will-change: opacity, transform;
 }
 
 .rd-object-stage.is-finished {
@@ -258,10 +259,38 @@ body.home-page {
 }
 
 .rd-object-hero .rd-arrow-link {
-    right: clamp(1rem, 4vw, 4rem);
-    bottom: clamp(1.5rem, 4vw, 4rem);
+    right: auto;
+    bottom: clamp(1.5rem, 3vw, 3rem);
+    left: 50%;
     z-index: 3;
-    background: rgba(244, 240, 234, 0.9);
+    width: 2rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 1.25rem;
+    font-weight: 900;
+    transform: translateX(-50%);
+    animation: rd-scroll-cue 1.6s ease-in-out infinite;
+}
+
+.rd-object-hero .rd-arrow-link:hover,
+.rd-object-hero .rd-arrow-link:focus-visible {
+    animation-play-state: paused;
+    color: var(--rd-ink);
+    background: transparent;
+    transform: translate(-50%, 0.35rem);
+}
+
+@keyframes rd-scroll-cue {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 0.55rem;
+    }
 }
 
 .rd-collage-hero {
@@ -560,7 +589,7 @@ body.home-page {
 .rd-integral-panel--bridge {
     grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.1fr);
     gap: clamp(1rem, 4vw, 5rem);
-    background: var(--rd-pink);
+    background: #dcd7cf;
 }
 
 .rd-integral-bridge-copy {
@@ -581,9 +610,9 @@ body.home-page {
     max-width: 15ch;
     margin: 0;
     font-family: var(--display);
-    font-size: clamp(3rem, 6vw, 7.4rem);
+    font-size: clamp(2.7rem, min(5.2vw, 8.4svh), 6.5rem);
     font-weight: 400;
-    line-height: 0.82;
+    line-height: 0.8;
     letter-spacing: -0.075em;
     text-transform: uppercase;
 }
@@ -616,14 +645,17 @@ body.home-page {
 .rd-areas {
     position: relative;
     z-index: 75;
+    scroll-margin-top: 82px;
     border-top: 1px solid var(--rd-ink);
     background: var(--rd-paper);
+    overflow-anchor: none;
 }
 
 .rd-area-item {
     --area-accent: var(--rd-pink);
     --area-foreground: var(--rd-ink);
     border-bottom: 1px solid var(--rd-ink);
+    overflow-anchor: none;
 }
 
 .rd-area-item:nth-child(2) {
@@ -663,6 +695,11 @@ body.home-page {
 .rd-area-toggle:focus-visible {
     color: var(--area-foreground);
     background: var(--area-accent);
+}
+
+.rd-areas:not(:has(.rd-area-item.is-active)) .rd-area-toggle {
+    height: calc((100svh - 86px) / 4);
+    min-height: 0;
 }
 
 .rd-area-number {
@@ -717,6 +754,7 @@ body.home-page {
     padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 4vw, 4rem);
     color: var(--area-foreground);
     background: var(--area-accent);
+    overflow-anchor: none;
 }
 
 .rd-area-panel-copy {
@@ -1402,8 +1440,9 @@ body.home-page {
     }
 
     .rd-object-hero .rd-arrow-link {
-        right: 1rem;
+        right: auto;
         bottom: 1rem;
+        left: 50%;
     }
 
     .rd-collage-hero {
@@ -1463,6 +1502,10 @@ body.home-page {
 
     .rd-integral {
         background: var(--integral-bg, var(--rd-ink));
+    }
+
+    .rd-areas {
+        scroll-margin-top: 70px;
     }
 
     .rd-integral-stage {
@@ -1559,6 +1602,11 @@ body.home-page {
         row-gap: 2px;
         min-height: 150px;
         padding: 1.5rem 1rem;
+    }
+
+    .rd-areas:not(:has(.rd-area-item.is-active)) .rd-area-toggle {
+        height: calc((100svh - 74px) / 4);
+        min-height: 0;
     }
 
     .rd-area-title {
@@ -1974,6 +2022,10 @@ body.home-page {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .rd-object-hero .rd-arrow-link {
+        animation: none;
+    }
+
     .rd-hero-image img {
         transition: none;
     }
