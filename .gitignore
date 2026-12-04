@@ -1,4 +1,5 @@
 /storage/leads/*.jsonl
+/_review-local/
 
 .DS_Store
 Icon?

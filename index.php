@@ -30,9 +30,9 @@ $error = $_GET['error'] ?? null;
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@150,900&family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="stylesheet" href="assets/css/redesign.css">
-    <script defer src="assets/js/main.js"></script>
+    <link rel="stylesheet" href="assets/css/styles.css?v=<?= filemtime(__DIR__ . '/assets/css/styles.css') ?>">
+    <link rel="stylesheet" href="assets/css/redesign.css?v=<?= filemtime(__DIR__ . '/assets/css/redesign.css') ?>">
+    <script defer src="assets/js/main.js?v=<?= filemtime(__DIR__ . '/assets/js/main.js') ?>"></script>
 </head>
 <body class="home-page">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -177,42 +177,38 @@ $error = $_GET['error'] ?? null;
                             </ul>
                         </div>
 
-                        <figure class="rd-area-media">
-                            <img
-                                src="<?= htmlspecialchars($service['visual'], ENT_QUOTES, 'UTF-8') ?>"
-                                alt="<?= htmlspecialchars($service['visual_alt'], ENT_QUOTES, 'UTF-8') ?>"
-                            >
-                            <figcaption>
-                                <span>Pieza visual provisional</span>
-                                <small>Preparado para imagen o vídeo de proyecto</small>
-                            </figcaption>
-                        </figure>
+                        <div class="rd-area-gallery" aria-label="Selección visual provisional">
+                            <figure class="rd-area-gallery-item rd-area-gallery-item--feature">
+                                <img
+                                    src="<?= htmlspecialchars($service['visual'], ENT_QUOTES, 'UTF-8') ?>"
+                                    alt="<?= htmlspecialchars($service['visual_alt'], ENT_QUOTES, 'UTF-8') ?>"
+                                >
+                                <figcaption>Pieza principal</figcaption>
+                            </figure>
+
+                            <figure class="rd-area-gallery-item rd-area-gallery-item--video">
+                                <span class="rd-area-gallery-play" aria-hidden="true">▶</span>
+                                <figcaption>Vídeo de proyecto / 01</figcaption>
+                            </figure>
+
+                            <figure class="rd-area-gallery-item rd-area-gallery-item--portrait">
+                                <span aria-hidden="true">FOTO</span>
+                                <figcaption>Imagen de proyecto / 02</figcaption>
+                            </figure>
+
+                            <figure class="rd-area-gallery-item rd-area-gallery-item--wide">
+                                <span aria-hidden="true">VÍDEO</span>
+                                <figcaption>Pieza en movimiento / 03</figcaption>
+                            </figure>
+
+                            <figure class="rd-area-gallery-item rd-area-gallery-item--square">
+                                <span aria-hidden="true">FOTO</span>
+                                <figcaption>Detalle / 04</figcaption>
+                            </figure>
+                        </div>
                     </div>
                 </article>
             <?php endforeach; ?>
-        </section>
-
-        <section class="rd-projects" id="proyectos">
-            <header class="rd-section-head" data-reveal>
-                <p>Proyectos</p>
-                <h2>Lo que hacemos se entiende mejor cuando se ve funcionando.</h2>
-                <span>Casos provisionales. Los sustituiremos por proyectos reales.</span>
-            </header>
-
-            <div class="rd-project-grid">
-                <?php foreach ($site['projects'] as $project): ?>
-                    <article class="rd-project rd-project--<?= htmlspecialchars($project['visual'], ENT_QUOTES, 'UTF-8') ?>" data-reveal>
-                        <div class="rd-project-visual" aria-hidden="true">
-                            <span><?= htmlspecialchars($project['number'], ENT_QUOTES, 'UTF-8') ?></span>
-                        </div>
-                        <div class="rd-project-copy">
-                            <p><?= htmlspecialchars($project['area'], ENT_QUOTES, 'UTF-8') ?></p>
-                            <h3><?= htmlspecialchars($project['title'], ENT_QUOTES, 'UTF-8') ?></h3>
-                            <span>Proyecto provisional</span>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
-            </div>
         </section>
 
         <section class="rd-process" id="proceso">

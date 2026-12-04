@@ -12,7 +12,6 @@ return [
     ],
     'navigation' => [
         ['label' => 'Qué hacemos', 'href' => 'que-hacemos.php'],
-        ['label' => 'Proyectos', 'href' => '#proyectos'],
         ['label' => 'Manifiesto', 'href' => '#manifiesto'],
         ['label' => 'Clientes', 'href' => '#clientes'],
         ['label' => 'Contacto', 'href' => '#contacto'],
